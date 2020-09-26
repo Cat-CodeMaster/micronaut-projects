@@ -21,6 +21,7 @@ trait H2TestPropertyProvider implements TestPropertyProvider {
     @Override
     Map<String, String> getProperties() {
         [
+                "datasources.default.url": "jdbc:h2:mem:mydb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE",
                 "datasources.default.name": "mydb",
                 "datasources.default.schema-generate": "CREATE_DROP",
                 "datasources.default.dialect": "H2",
