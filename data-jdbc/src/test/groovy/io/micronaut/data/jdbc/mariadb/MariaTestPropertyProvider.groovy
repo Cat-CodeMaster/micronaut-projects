@@ -15,21 +15,28 @@
  */
 package io.micronaut.data.jdbc.mariadb
 
+import io.micronaut.data.jdbc.DatabaseTestPropertyProvider
 import io.micronaut.data.model.query.builder.sql.Dialect
-import io.micronaut.data.runtime.config.SchemaGenerate
-import io.micronaut.test.support.TestPropertyProvider
 
-trait MariaTestPropertyProvider implements TestPropertyProvider {
+trait MariaTestPropertyProvider implements DatabaseTestPropertyProvider {
 
     @Override
-    Map<String, String> getProperties() {
-        [
-                "datasources.default.url": MariaDb.getJdbcUrl(),
-                "datasources.default.username": MariaDb.getUsername(),
-                "datasources.default.password": MariaDb.getPassword(),
-                "datasources.default.schema-generate": SchemaGenerate.CREATE,
-                "datasources.default.dialect": Dialect.MYSQL
-        ] as Map<String, String>
+    String url() {
+        MariaDb.getJdbcUrl()
     }
 
+    @Override
+    String username() {
+        MariaDb.getUsername()
+    }
+
+    @Override
+    String password() {
+        MariaDb.getPassword()
+    }
+
+    @Override
+    Dialect dialect() {
+        Dialect.MYSQL
+    }
 }
