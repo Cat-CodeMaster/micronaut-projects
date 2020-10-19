@@ -17,10 +17,8 @@ package io.micronaut.data.hibernate
 
 import io.micronaut.context.annotation.Property
 import io.micronaut.data.hibernate.spring.SpringCrudRepository
-import io.micronaut.data.model.Pageable
 import io.micronaut.data.tck.entities.Person
-import io.micronaut.test.annotation.MicronautTest
-import org.springframework.data.domain.Page
+import io.micronaut.test.extensions.spock.annotation.MicronautTest
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import spock.lang.Shared

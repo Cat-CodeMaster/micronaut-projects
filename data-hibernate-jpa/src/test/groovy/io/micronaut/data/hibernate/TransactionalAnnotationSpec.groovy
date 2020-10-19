@@ -17,7 +17,7 @@ package io.micronaut.data.hibernate
 
 import io.micronaut.context.annotation.Property
 import io.micronaut.data.tck.entities.Book
-import io.micronaut.test.annotation.MicronautTest
+import io.micronaut.test.extensions.spock.annotation.MicronautTest
 import io.micronaut.transaction.interceptor.TransactionalInterceptor
 import io.micronaut.transaction.support.TransactionSynchronizationManager
 import spock.lang.Specification
