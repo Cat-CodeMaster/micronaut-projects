@@ -15,6 +15,8 @@
  */
 package io.micronaut.data.model.runtime;
 
+import java.util.List;
+
 /**
  * A batch operation is an operation performed on one or more entities of the same type.
  *
@@ -22,7 +24,7 @@ package io.micronaut.data.model.runtime;
  * @author graemerocher
  * @since 1.0.0
  */
-public interface BatchOperation<E> extends EntityOperation<E>, Iterable<E> {
+public interface BatchOperation<E> extends EntityOperation<E>, Iterable<E>, PreparedDataOperation<E> {
 
     /**
      * @return Whether the operation applies to all and not use the iterable values.
@@ -30,4 +32,10 @@ public interface BatchOperation<E> extends EntityOperation<E>, Iterable<E> {
     default boolean all() {
         return false;
     }
+
+    /**
+     * Split the batch operation into individual inserts.
+     * @return The separated inserts.
+     */
+    List<InsertOperation<E>> split();
 }
