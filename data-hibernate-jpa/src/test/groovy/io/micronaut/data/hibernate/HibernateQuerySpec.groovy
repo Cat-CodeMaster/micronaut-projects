@@ -16,60 +16,10 @@
 package io.micronaut.data.hibernate
 
 import io.micronaut.context.annotation.Property
-import io.micronaut.data.tck.entities.Book
-import io.micronaut.data.tck.tests.AbstractQuerySpec
 import io.micronaut.test.extensions.spock.annotation.MicronautTest
-import spock.lang.Shared
-
-import javax.inject.Inject
 
 @MicronautTest(packages = "io.micronaut.data.tck.entities", rollback = false, transactional = false)
 @Property(name = "datasources.default.name", value = "mydb")
 @Property(name = 'jpa.default.properties.hibernate.hbm2ddl.auto', value = 'create-drop')
-class HibernateQuerySpec extends AbstractQuerySpec {
-
-    @Shared
-    @Inject
-    BookRepository br
-
-    @Shared
-    @Inject
-    AuthorRepository ar
-
-    void "test @Where annotation placehoder"() {
-        given:
-        def size = bookRepository.countNativeByTitleWithPagesGreaterThan("The%", 300)
-        def books = bookRepository.findByTitleStartsWith("The", 300)
-
-        expect:
-        books.size() == size
-    }
-
-    void "test native query"() {
-        given:
-        def books = bookRepository.listNativeBooks("The%")
-
-        expect:
-        books.size() == 3
-        books.every({ it instanceof Book })
-    }
-
-    void "test join on many ended association"() {
-        when:
-        def author = authorRepository.searchByName("Stephen King")
-
-        then:
-        author != null
-        author.books.size() == 2
-    }
-
-    @Override
-    BookRepository getBookRepository() {
-        return br
-    }
-
-    @Override
-    AuthorRepository getAuthorRepository() {
-        return ar
-    }
+class HibernateQuerySpec extends AbstractHibernateQuerySpec {
 }
