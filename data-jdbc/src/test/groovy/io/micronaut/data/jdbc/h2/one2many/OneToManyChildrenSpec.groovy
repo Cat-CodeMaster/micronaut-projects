@@ -56,6 +56,18 @@ class OneToManyChildrenSpec extends Specification implements H2TestPropertyProvi
                     it.name
                 }
             }
+        when:
+            parent.children.forEach(it -> it.name = it.name + " mod!")
+            parentRepository.update(parent)
+            parent = parentRepository.findById(parent.id).get()
+        then:
+            parent.children.forEach {
+                verifyAll(it) {
+                    it.id
+                    it.parent
+                    it.name.endsWith(" mod!")
+                }
+            }
     }
 
 }
