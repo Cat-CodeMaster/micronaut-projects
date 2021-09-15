@@ -11,9 +11,9 @@ data class Parent(
         val name: String,
 
         @Relation(value = Relation.Kind.ONE_TO_MANY, mappedBy = "parent", cascade = [Relation.Cascade.ALL])
-    val children: List<Child>,
+        val children: List<Child>,
 
         @field:Id @GeneratedValue
-    val id: Int? = null
+        val id: Int? = null
 
 )

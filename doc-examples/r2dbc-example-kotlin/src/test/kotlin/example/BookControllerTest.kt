@@ -4,7 +4,6 @@ import io.micronaut.data.r2dbc.operations.R2dbcOperations
 import io.micronaut.http.annotation.Get
 import io.micronaut.http.client.annotation.Client
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest
-import io.micronaut.test.support.TestPropertyProvider
 import io.micronaut.transaction.reactive.ReactiveTransactionStatus
 import io.r2dbc.spi.Connection
 import org.junit.jupiter.api.AfterAll
@@ -12,20 +11,18 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
-import org.testcontainers.containers.MySQLContainer
 import reactor.core.publisher.Flux
 import reactor.core.publisher.Mono
 import jakarta.inject.Inject
 
 @MicronautTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-class BookControllerTest : TestPropertyProvider {
+class BookControllerTest : AbstractTest() {
     @Inject
     lateinit var bookClient: BookClient
-    var container: MySQLContainer<*>? = null
 
     @BeforeAll
-    fun setupData(operations: R2dbcOperations, authorRepository: AuthorRepository, bookRepository: BookRepository) {
+    fun setupData(operations: R2dbcOperations, authorRepository: AuthorRepository, bookRepository: BookReactiveRepository) {
         // tag::programmatic-tx[]
         Mono.from(operations.withTransaction {
             Flux.from(authorRepository.save(Author("Stephen King")))
@@ -56,10 +53,8 @@ class BookControllerTest : TestPropertyProvider {
     }
 
     @AfterAll
-    fun cleanup() {
-        if (container != null) {
-            container!!.stop()
-        }
+    fun cleanupData(bookRepository: BookReactiveRepository) {
+        bookRepository.deleteAll()
     }
 
     @Test
@@ -71,32 +66,7 @@ class BookControllerTest : TestPropertyProvider {
         )
     }
 
-    @Test
-    fun testListBooksMicronautData() {
-        val list = bookClient.list()
-        assertEquals(
-                5,
-                list.size
-        )
-    }
-
-    override fun getProperties(): Map<String, String> {
-        container = MySqlServer.start()
-        return mapOf(
-                "datasources.default.url" to container!!.jdbcUrl,
-                "datasources.default.username" to container!!.username,
-                "datasources.default.password" to container!!.password,
-                "datasources.default.database" to container!!.databaseName,
-                "r2dbc.datasources.default.host" to container!!.host,
-                "r2dbc.datasources.default.port" to container!!.firstMappedPort.toString(),
-                "r2dbc.datasources.default.driver" to "mysql",
-                "r2dbc.datasources.default.username" to container!!.username,
-                "r2dbc.datasources.default.password" to container!!.password,
-                "r2dbc.datasources.default.database" to container!!.databaseName
-        )
-    }
-
-    @Client("/books")
+    @Client("/books2")
     interface BookClient {
         @Get("/")
         fun list(): List<Book>
