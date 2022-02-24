@@ -16,7 +16,7 @@
 package io.micronaut.data.mongodb.operations;
 
 import io.micronaut.core.annotation.Experimental;
-import io.micronaut.core.annotation.NonNull;
+import io.micronaut.core.annotation.Nullable;
 import io.micronaut.data.mongodb.operations.options.MongoFindOptions;
 
 /**
@@ -35,11 +35,11 @@ public final class MongoFind {
      *
      * @param options The options
      */
-    public MongoFind(@NonNull MongoFindOptions options) {
+    public MongoFind(@Nullable MongoFindOptions options) {
         this.options = options;
     }
 
-    @NonNull
+    @Nullable
     public MongoFindOptions getOptions() {
         return options;
     }
