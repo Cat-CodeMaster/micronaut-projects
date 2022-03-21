@@ -13,8 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package io.micronaut.data.document.mongodb
+package example // Keep example package for testing non micronaut package
 
+import io.micronaut.data.document.mongodb.MongoTestPropertyProvider
 import io.micronaut.data.document.mongodb.repositories.MongoRestaurantRepository
 import io.micronaut.data.document.tck.entities.Address
 import io.micronaut.data.document.tck.entities.Restaurant
